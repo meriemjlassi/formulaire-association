@@ -1,0 +1,301 @@
+
+/* ==============================
+   إعدادات عامة
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Tahoma", "Arial", sans-serif;
+    background: #f1f4f2;
+    color: #26352d;
+    direction: rtl;
+    line-height: 1.8;
+    padding: 35px 15px;
+}
+
+
+/* ==============================
+   الحاوية الرئيسية
+============================== */
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: #ffffff;
+    padding: 45px 50px;
+    border-radius: 16px;
+    box-shadow: 0 8px 35px rgba(20, 55, 35, 0.10);
+    border-top: 6px solid #1d6043;
+}
+
+
+/* ==============================
+   رأس الاستمارة
+============================== */
+
+header {
+    text-align: center;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e7e9e3;
+}
+
+.logo {
+    width: 125px;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+header h3 {
+    color: #68776d;
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+header h2 {
+    color: #174d35;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    display: inline-block;
+    color: #ffffff;
+    background: #1d6043;
+    padding: 8px 35px;
+    border-radius: 8px;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+header p {
+    color: #777;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+
+/* ==============================
+   عناوين الأقسام
+============================== */
+
+.section {
+    color: #1d6043;
+    font-size: 19px;
+    font-weight: bold;
+    padding: 10px 15px;
+    margin: 30px 0 20px;
+    background: #edf5ef;
+    border-right: 5px solid #c5a45b;
+    border-radius: 5px;
+}
+
+
+/* ==============================
+   تنظيم الخانات
+============================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+label {
+    display: block;
+    color: #35483b;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+
+/* ==============================
+   خانات الإدخال
+============================== */
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 7px;
+    border: 1px solid #dce4dd;
+    border-radius: 8px;
+    background: #fafcfb;
+    color: #26352d;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #1d6043;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(29, 96, 67, 0.10);
+}
+
+
+/* ==============================
+   الخانات ذات العرض الكامل
+============================== */
+
+.full {
+    grid-column: 1 / -1;
+}
+
+
+/* ==============================
+   الأقسام والنصوص
+============================== */
+
+section {
+    margin-top: 25px;
+}
+
+section p {
+    color: #4c5c51;
+    margin-bottom: 12px;
+}
+
+section textarea {
+    margin-bottom: 15px;
+    resize: vertical;
+    min-height: 85px;
+}
+
+input[type="radio"] {
+    accent-color: #1d6043;
+    margin-left: 7px;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   تفاصيل المرض
+============================== */
+
+#تفاصيل_المرض {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f5f8f5;
+    border-right: 4px solid #c5a45b;
+    border-radius: 8px;
+}
+
+
+/* ==============================
+   الإمضاء
+============================== */
+
+.signature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 25px;
+    padding: 20px;
+    background: #fafcfb;
+    border: 1px solid #e3e9e4;
+    border-radius: 10px;
+}
+
+
+/* ==============================
+   زر الإرسال
+============================== */
+
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 35px;
+    padding: 15px;
+    background: linear-gradient(135deg, #1d6043, #12452f);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #287b55, #1d6043);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(29, 96, 67, 0.20);
+}
+
+button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==============================
+   رسالة الإرسال
+============================== */
+
+#message {
+    text-align: center;
+    margin-top: 18px;
+    font-weight: bold;
+    color: #1d6043;
+}
+
+
+/* ==============================
+   الهاتف والتابلت
+============================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 12px 8px;
+    }
+
+    .container {
+        padding: 25px 18px;
+        border-radius: 10px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    header h2 {
+        font-size: 19px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .section {
+        font-size: 17px;
+    }
+
+    .signature {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    button[type="submit"] {
+        font-size: 16px;
+    }
+}

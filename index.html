@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>استمارة انخراط بالجمعية</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <img src="logo.webp" alt="Logo الجمعية" class="logo">
+
+        <h3>الجمهورية التونسية</h3>
+
+        <h2>
+            الجمعية التونسية للرعاية والنهوض
+            بالشباب والطفولة وكبار السن
+        </h2>
+
+        <h1>استمارة انخراط</h1>
+
+        <p>السنة الإدارية: ...................</p>
+
+    </header>
+
+
+    <form id="adhesionForm">
+
+        <!-- أولاً: المعلومات الشخصية -->
+
+        <h3 class="section">أولاً: المعلومات الشخصية</h3>
+
+        <div class="form-grid">
+
+            <label>الإسم
+                <input type="text" name="الإسم" required>
+            </label>
+
+            <label>اللقب
+                <input type="text" name="اللقب" required>
+            </label>
+
+            <label>اسم الأب
+                <input type="text" name="اسم الأب">
+            </label>
+
+            <label>اسم الأم ولقبها
+                <input type="text" name="اسم الأم ولقبها">
+            </label>
+
+            <label>تاريخ الولادة
+                <input type="date" name="تاريخ الولادة">
+            </label>
+
+            <label>مكان الولادة
+                <input type="text" name="مكان الولادة">
+            </label>
+
+            <label>رقم بطاقة التعريف
+                <input type="text" name="رقم بطاقة التعريف">
+            </label>
+
+            <label>تاريخ إصدار بطاقة التعريف
+                <input type="date" name="تاريخ إصدار بطاقة التعريف">
+            </label>
+
+            <label>رقم جواز السفر
+                <input type="text" name="رقم جواز السفر">
+            </label>
+
+            <label>تاريخ إصدار جواز السفر
+                <input type="date" name="تاريخ إصدار جواز السفر">
+            </label>
+
+            <label>المهنة
+                <input type="text" name="المهنة">
+            </label>
+
+            <label>المؤسسة
+                <input type="text" name="المؤسسة">
+            </label>
+
+            <label>البريد الإلكتروني
+                <input type="email" name="البريد الإلكتروني" required>
+            </label>
+
+            <label>رقم الهاتف
+                <input type="tel" name="رقم الهاتف" required>
+            </label>
+
+            <label class="full">العنوان بالكامل
+                <input type="text" name="العنوان بالكامل">
+            </label>
+
+        </div>
+
+
+        <!-- ثانياً: الحالة الصحية -->
+
+        <section>
+
+            <h3 class="section">ثانياً: الحالة الصحية</h3>
+
+            <p>هل تعاني من أي مرض؟ (الإجابة اختيارية)</p>
+
+            <label>
+                <input
+                    type="radio"
+                    name="الحالة الصحية"
+                    value="نعم"
+                    id="مرض_نعم">
+                نعم
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="الحالة الصحية"
+                    value="لا"
+                    id="مرض_لا">
+                لا
+            </label>
+
+            <div id="تفاصيل_المرض" style="display:none;">
+
+                <label>إذا كانت الإجابة نعم، اذكر المرض (اختياري):</label>
+
+                <textarea
+                    name="تفاصيل المرض"
+                    rows="3"
+                    placeholder="اكتب هنا إذا رغبت">
+                </textarea>
+
+            </div>
+
+        </section>
+
+
+        <!-- ثالثاً: النشاط الجمعياتي -->
+
+        <section>
+
+            <h3 class="section">ثالثاً: النشاط الجمعياتي</h3>
+
+            <p>هل سبق لك المشاركة في جمعيات أو منظمات؟</p>
+
+            <label>
+                <input
+                    type="radio"
+                    name="النشاط الجمعياتي"
+                    value="نعم">
+                نعم
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="النشاط الجمعياتي"
+                    value="لا">
+                لا
+            </label>
+
+            <label>اذكرها إن وجدت:</label>
+
+            <textarea
+                name="الجمعيات السابقة"
+                rows="3">
+            </textarea>
+
+        </section>
+
+
+        <!-- رابعاً: دوافع الانخراط -->
+
+        <section>
+
+            <h3 class="section">رابعاً: دوافع الانخراط</h3>
+
+            <label>
+                لماذا تريد الانضمام والانخراط بالجمعية التونسية
+                للرعاية والنهوض بالشباب والطفولة وكبار السن؟
+            </label>
+
+            <textarea
+                name="دوافع الانخراط"
+                rows="5">
+            </textarea>
+
+        </section>
+
+
+        <!-- خامساً: الهوايات والانتظارات -->
+
+        <section>
+
+            <h3 class="section">خامساً: الهوايات والانتظارات</h3>
+
+            <label>الهوايات:</label>
+
+            <textarea
+                name="الهوايات"
+                rows="3">
+            </textarea>
+
+            <label>
+                ما هي انتظاراتك من الجمعية وهل لديك مقترحات
+                بخصوص الأنشطة؟
+            </label>
+
+            <textarea
+                name="الانتظارات والمقترحات"
+                rows="5">
+            </textarea>
+
+        </section>
+
+
+        <!-- سادساً: الإمضاء -->
+
+        <section>
+
+            <h3 class="section">سادساً: الإمضاء</h3>
+
+            <p>
+                أصرّح بصحة المعلومات المقدمة أعلاه
+                وأعبّر عن رغبتي في الانخراط بالجمعية.
+            </p>
+
+            <div class="signature">
+
+                <label>
+                    التاريخ:
+                    <input type="date" name="تاريخ الإمضاء">
+                </label>
+
+                <label>
+                    إمضاء المنخرط:
+                    <br><br>
+                    ................................
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- زر الإرسال -->
+
+        <button type="submit" id="submitBtn">
+            إرسال الاستمارة
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+</div>
+
+
+<script>
+
+// إظهار وإخفاء خانة المرض
+
+const maladieOui = document.getElementById("مرض_نعم");
+
+const maladieNon = document.getElementById("مرض_لا");
+
+const detailsMaladie = document.getElementById("تفاصيل_المرض");
+
+maladieOui.addEventListener("change", function() {
+
+    detailsMaladie.style.display = "block";
+
+});
+
+maladieNon.addEventListener("change", function() {
+
+    detailsMaladie.style.display = "none";
+
+    detailsMaladie.querySelector("textarea").value = "";
+
+});
+
+
+// إرسال الاستمارة إلى Google Sheets
+
+const form = document.getElementById("adhesionForm");
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("submitBtn");
+
+    const message = document.getElementById("message");
+
+    const formData = new FormData(form);
+
+    const data = {};
+
+    for (const [key, value] of formData.entries()) {
+
+        data[key] = value;
+
+    }
+
+    button.disabled = true;
+
+    button.textContent = "جاري الإرسال...";
+
+    message.textContent = "";
+
+    try {
+
+        await fetch(
+            "https://script.google.com/macros/s/AKfycbxTXdX2X5X7yMJ8r2E_kn7BBiaW-JtmfuyavF0CbkuJQ2MOCgriKtcQVvIp-YunlQeVHg/exec",
+            {
+                method: "POST",
+
+                mode: "no-cors",
+
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+
+                body: JSON.stringify(data)
+            }
+        );
+
+        message.textContent =
+            "تم إرسال الاستمارة. شكراً على انخراطك!";
+
+        form.reset();
+
+        detailsMaladie.style.display = "none";
+
+    } catch (error) {
+
+        message.textContent =
+            "حدث خطأ أثناء الإرسال. الرجاء المحاولة مرة أخرى.";
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "إرسال الاستمارة";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
