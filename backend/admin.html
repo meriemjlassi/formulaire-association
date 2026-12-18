@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إدارة مطالب الانخراط</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>لوحة إدارة الجمعية</h1>
+        <p>الجمعية التونسية للرعاية والنهوض بالشباب والطفولة وكبار السن</p>
+    </header>
+
+    <!-- CONNEXION ADMIN -->
+
+    <section id="loginSection" class="card">
+
+        <h2>تسجيل دخول الإدارة</h2>
+
+        <form id="loginForm">
+
+            <label for="adminPassword">كلمة السر</label>
+
+            <input
+                type="password"
+                id="adminPassword"
+                required
+                placeholder="أدخل كلمة سر الإدارة">
+
+            <button type="submit">دخول</button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" hidden>
+
+        <div class="dashboard-header">
+
+            <h2>مطالب الانخراط</h2>
+
+            <button id="logoutBtn" class="logout">
+                تسجيل الخروج
+            </button>
+
+        </div>
+
+        <!-- RECHERCHE -->
+
+        <div class="card">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="ابحث بالاسم أو اللقب أو البريد الإلكتروني">
+
+            <button id="searchBtn">بحث</button>
+
+            <button id="refreshBtn">تحديث</button>
+
+        </div>
+
+        <!-- STATISTIQUES -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>إجمالي المطالب</h3>
+                <p id="totalCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>في الانتظار</h3>
+                <p id="pendingCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>المقبولة</h3>
+                <p id="acceptedCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>المرفوضة</h3>
+                <p id="rejectedCount">0</p>
+            </div>
+
+        </div>
+
+        <!-- TABLEAU DES DEMANDES -->
+
+        <div class="card table-card">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>رقم</th>
+                        <th>الاسم</th>
+                        <th>اللقب</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>تاريخ المطلب</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody id="requestsTable"></tbody>
+
+            </table>
+
+            <p id="dashboardMessage"></p>
+
+        </div>
+
+        <!-- DETAILS -->
+
+        <div id="detailsSection" class="card" hidden>
+
+            <h2>تفاصيل مطلب الانخراط</h2>
+
+            <div id="detailsContent"></div>
+
+            <button id="closeDetails">إغلاق التفاصيل</button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- EMAIL MODAL -->
+
+<div id="emailModal" class="card email-modal" hidden>
+
+    <h2>إرسال رسالة Email</h2>
+
+    <form id="emailForm">
+
+        <label for="emailDestinataire">
+            البريد الإلكتروني للمنخرط
+        </label>
+
+        <input
+            type="email"
+            id="emailDestinataire"
+            required
+            placeholder="example@gmail.com">
+
+        <label for="emailSujet">
+            موضوع الرسالة
+        </label>
+
+        <input
+            type="text"
+            id="emailSujet"
+            required
+            placeholder="موضوع الرسالة">
+
+        <label for="emailMessage">
+            محتوى الرسالة
+        </label>
+
+        <textarea
+            id="emailMessage"
+            rows="10"
+            required
+            placeholder="اكتب محتوى الرسالة هنا..."></textarea>
+
+        <div class="email-buttons">
+
+            <button type="submit">
+                إرسال Email
+            </button>
+
+            <button
+                type="button"
+                id="cancelEmail"
+                class="logout">
+                إلغاء
+            </button>
+
+        </div>
+
+        <p id="emailStatus"></p>
+
+    </form>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script src="admin.js"></script>
+
+</body>
+</html>

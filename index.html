@@ -28,7 +28,7 @@
 
         <h1>استمارة انخراط</h1>
 
-        <p>السنة الإدارية: ...................</p>
+        <p>السنة الإدارية: 2026/2027</p>
 
     </header>
 
@@ -242,12 +242,7 @@
                     <input type="date" name="تاريخ الإمضاء">
                 </label>
 
-                <label>
-                    إمضاء المنخرط:
-                    <br><br>
-                    ................................
-                </label>
-
+               
             </div>
 
         </section>
@@ -267,35 +262,29 @@
 
 
 <script>
+    const maladieOui = document.getElementById("مرض_نعم");
 
-// إظهار وإخفاء خانة المرض
+    const maladieNon = document.getElementById("مرض_لا");
 
-const maladieOui = document.getElementById("مرض_نعم");
+    const detailsMaladie = document.getElementById("تفاصيل_المرض");
 
-const maladieNon = document.getElementById("مرض_لا");
-
-const detailsMaladie = document.getElementById("تفاصيل_المرض");
-
-maladieOui.addEventListener("change", function() {
+    maladieOui.addEventListener("change", function() {
 
     detailsMaladie.style.display = "block";
 
-});
+    });
 
-maladieNon.addEventListener("change", function() {
+    maladieNon.addEventListener("change", function() {
 
-    detailsMaladie.style.display = "none";
+        detailsMaladie.style.display = "none";
 
-    detailsMaladie.querySelector("textarea").value = "";
+        detailsMaladie.querySelector("textarea").value = "";
+    }
+    );
 
-});
+    const form = document.getElementById("adhesionForm");
 
-
-// إرسال الاستمارة إلى Google Sheets
-
-const form = document.getElementById("adhesionForm");
-
-form.addEventListener("submit", async function(event) {
+    form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
@@ -321,23 +310,26 @@ form.addEventListener("submit", async function(event) {
 
     try {
 
-        await fetch(
-            "https://script.google.com/macros/s/AKfycbxTXdX2X5X7yMJ8r2E_kn7BBiaW-JtmfuyavF0CbkuJQ2MOCgriKtcQVvIp-YunlQeVHg/exec",
+        const response = await fetch(
+            "http://localhost:3000/api/adhesions",
             {
                 method: "POST",
 
-                mode: "no-cors",
-
-                headers: {
-                    "Content-Type": "text/plain;charset=utf-8"
+             headers: {
+                    "Content-Type": "application/json"
                 },
 
                 body: JSON.stringify(data)
             }
         );
 
-        message.textContent =
-            "تم إرسال الاستمارة. شكراً على انخراطك!";
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message);
+        }
+
+        message.textContent = result.message + " شكراً على انخراطك!";
 
         form.reset();
 
@@ -346,7 +338,7 @@ form.addEventListener("submit", async function(event) {
     } catch (error) {
 
         message.textContent =
-            "حدث خطأ أثناء الإرسال. الرجاء المحاولة مرة أخرى.";
+            "حدث خطأ أثناء الإرسال: " + error.message;
 
     } finally {
 
