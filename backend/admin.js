@@ -39,18 +39,17 @@ loginForm.addEventListener('submit', async function(event) {
     loginMessage.textContent = 'جاري تسجيل الدخول...';
 
     try {
-
         const response = await fetch(`${API}/login`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                password: document.getElementById('adminPassword').value
-            })
-        });
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        password: password
+    })
+});
 
-        const data = await response.json();
+const data = await response.json();
 
         if (!response.ok) {
             throw new Error(data.message);
