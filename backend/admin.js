@@ -4,6 +4,10 @@ const API = 'http://localhost:3000/api/admin';
 let token = null;
 let demandes = [];
 
+// ======================================
+// 1. ELEMENTS HTML
+// ======================================
+
 const loginSection = document.getElementById('loginSection');
 const dashboard = document.getElementById('dashboard');
 const loginForm = document.getElementById('loginForm');
@@ -12,10 +16,10 @@ const requestsTable = document.getElementById('requestsTable');
 const dashboardMessage = document.getElementById('dashboardMessage');
 
 // ======================================
-// 1. API FETCH
+// 2. API FETCH
 // ======================================
 
-function apiFetch(url, options = {}) {
+async function apiFetch(url, options = {}) {
 
     return fetch(url, {
         ...options,
@@ -29,30 +33,33 @@ function apiFetch(url, options = {}) {
 }
 
 // ======================================
-// 2. CONNEXION ADMIN
+// 3. CONNEXION ADMIN
 // ======================================
 
 loginForm.addEventListener('submit', async function(event) {
 
     event.preventDefault();
 
+    const password = document.getElementById('adminPassword').value;
+
     loginMessage.textContent = 'جاري تسجيل الدخول...';
 
     try {
-        const response = await fetch(`${API}/login`, {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-        password: password
-    })
-});
 
-const data = await response.json();
+        const response = await fetch(`${API}/login`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                password: password
+            })
+        });
+
+        const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message);
+            throw new Error(data.message || 'Erreur de connexion');
         }
 
         token = data.token;
@@ -71,7 +78,7 @@ const data = await response.json();
 });
 
 // ======================================
-// 3. CHARGER LES DEMANDES
+// 4. CHARGER LES DEMANDES
 // ======================================
 
 async function chargerDemandes(recherche = '') {
@@ -87,7 +94,7 @@ async function chargerDemandes(recherche = '') {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message);
+            throw new Error(data.message || 'Erreur de chargement');
         }
 
         demandes = data;
@@ -105,7 +112,7 @@ async function chargerDemandes(recherche = '') {
 }
 
 // ======================================
-// 4. AFFICHER LES DEMANDES
+// 5. AFFICHER LES DEMANDES
 // ======================================
 
 function afficherDemandes() {
@@ -157,14 +164,12 @@ function afficherDemandes() {
 
         boutons.className = 'action-buttons';
 
-        // ======================================
-        // BOUTON DETAILS
-        // ======================================
+        // DETAILS
 
         const details = document.createElement('button');
 
         details.textContent = 'تفاصيل';
-
+        
         details.className = 'details-btn';
 
         details.addEventListener('click', () => {
@@ -173,9 +178,7 @@ function afficherDemandes() {
 
         boutons.appendChild(details);
 
-        // ======================================
-        // BOUTON ACCEPTER
-        // ======================================
+        // ACCEPTER
 
         const accepter = document.createElement('button');
 
@@ -189,9 +192,7 @@ function afficherDemandes() {
 
         boutons.appendChild(accepter);
 
-        // ======================================
-        // BOUTON REFUSER
-        // ======================================
+        // REFUSER
 
         const refuser = document.createElement('button');
 
@@ -205,9 +206,7 @@ function afficherDemandes() {
 
         boutons.appendChild(refuser);
 
-        // ======================================
-        // BOUTON ENVOYER EMAIL
-        // ======================================
+        // EMAIL
 
         const emailBtn = document.createElement('button');
 
@@ -237,9 +236,7 @@ function afficherDemandes() {
         });
 
         boutons.appendChild(emailBtn);
-
-        // AJOUTER LES ACTIONS
-
+         // AJOUTER LES ACTIONS
         actions.appendChild(boutons);
 
         tr.appendChild(actions);
@@ -263,7 +260,7 @@ function afficherDemandes() {
 }
 
 // ======================================
-// 5. VOIR LES DETAILS
+// 6. VOIR LES DETAILS
 // ======================================
 
 async function voirDetails(id) {
@@ -275,7 +272,7 @@ async function voirDetails(id) {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message);
+            throw new Error(data.message || 'Erreur de chargement');
         }
 
         const detailsSection = document.getElementById('detailsSection');
@@ -317,7 +314,7 @@ async function voirDetails(id) {
 }
 
 // ======================================
-// 6. MODIFIER LE STATUT
+// 7. MODIFIER LE STATUT
 // ======================================
 
 async function modifierStatut(id, statut) {
@@ -338,7 +335,7 @@ async function modifierStatut(id, statut) {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message);
+            throw new Error(data.message || 'Erreur de modification');
         }
 
         dashboardMessage.textContent = data.message;
@@ -356,7 +353,7 @@ async function modifierStatut(id, statut) {
 }
 
 // ======================================
-// 7. RECHERCHE
+// 8. RECHERCHE
 // ======================================
 
 document.getElementById('searchBtn').addEventListener('click', () => {
@@ -378,7 +375,7 @@ document.getElementById('searchInput').addEventListener('keydown', event => {
 });
 
 // ======================================
-// 8. ACTUALISER
+// 9. ACTUALISER
 // ======================================
 
 document.getElementById('refreshBtn').addEventListener('click', () => {
@@ -390,7 +387,7 @@ document.getElementById('refreshBtn').addEventListener('click', () => {
 });
 
 // ======================================
-// 9. FERMER LES DETAILS
+// 10. FERMER LES DETAILS
 // ======================================
 
 document.getElementById('closeDetails').addEventListener('click', () => {
@@ -400,7 +397,7 @@ document.getElementById('closeDetails').addEventListener('click', () => {
 });
 
 // ======================================
-// 10. DECONNEXION
+// 11. DECONNEXION
 // ======================================
 
 document.getElementById('logoutBtn').addEventListener('click', () => {
@@ -417,10 +414,12 @@ document.getElementById('logoutBtn').addEventListener('click', () => {
 
     loginMessage.textContent = '';
 
+    dashboardMessage.textContent = '';
+
 });
 
 // ======================================
-// 11. OUVRIR GMAIL POUR ENVOYER EMAIL
+// 12. OUVRIR GMAIL POUR ENVOYER EMAIL
 // ======================================
 
 document.getElementById('emailForm').addEventListener('submit', function(event) {
@@ -470,7 +469,7 @@ document.getElementById('emailForm').addEventListener('submit', function(event) 
 });
 
 // ======================================
-// 12. ANNULER EMAIL
+// 13. ANNULER EMAIL
 // ======================================
 
 document.getElementById('cancelEmail').addEventListener('click', () => {
